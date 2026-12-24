@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+            xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>1.0.0.RELEASE</version>
+	</parent>
+
+    <!-- 1. Parent Coordinates -->
+    <groupId>parent-pom.business-service</groupId>
+    <artifactId>business-service-pom-starter</artifactId>
+    <version>1.0</version>
+    <!-- Required for parent POMs -->
+    <packaging>pom</packaging>
+
+    <!-- 4. Centralize Dependency Versions (Optional for children to pull) -->
+    <dependencyManagement>
+        <dependencies>
+            <!-- BEGINNING of DB dependency -->
+            <dependency>
+                <groupId>mysql</groupId>
+                <artifactId>mysql-connector-java</artifactId>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-data-jpa</artifactId>
+            </dependency>
+            <dependency>
+                <groupId>lib</groupId>
+                <artifactId>jpa-extras</artifactId>
+                <version>1.0</version>
+            </dependency>
+            <!-- END of DB dependency -->
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- TODO create new parent-pom that inherits from this pom and includes the dependencies of web-interface with the authorization layer -->
+
+    <!-- 5. Centralize Plugin Versions -->
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <configuration>
+                        <source>8</source>
+                        <target>8</target>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+</project>
