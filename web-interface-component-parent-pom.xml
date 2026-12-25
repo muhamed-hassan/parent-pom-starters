@@ -24,6 +24,13 @@
 			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
         <!-- END of WEB dependency -->
+        <!-- BEGINNING of web-validators dependency -->
+        <dependency>
+            <groupId>lib</groupId>
+	        <artifactId>web-validators</artifactId>
+	        <version>1.0</version>
+        </dependency>
+        <!-- END of web-validators dependency -->
     </dependencies>
 
 </project>
